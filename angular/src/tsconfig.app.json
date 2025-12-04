@@ -1,0 +1,13 @@
+// {
+//     "extends": "./tsconfig.json",
+//     "files": ["main.ts", "polyfills.ts"],
+//     "include": ["src/**/*.d.ts", "typings.d.ts"]
+// }
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": true
+  },
+  "files": ["main.ts", "polyfills.ts"],
+  "include": ["src/**/*.d.ts", "typings.d.ts"]
+}

@@ -1,0 +1,98 @@
+<div class="card p-4 shadow-sm rounded-xl">
+
+  <!-- 🆕 New Feedback Button -->
+
+<!-- PAGE HEADER -->
+<section class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+
+      <!-- Left Title -->
+      <div class="col-6">
+        <h1>Feedback</h1>
+      </div>
+
+      <!-- Right Button -->
+      <div class="col-6 text-right">
+        <button 
+          class="btn bg-blue text-white"
+          type="button"
+          (click)="openCreate()"
+        >
+          <i class="fa fa-plus-square"></i>
+          Create
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- 📝 Feedback Table -->
+  <p-table 
+    [value]="feedbacks"
+    [paginator]="true"
+    [rows]="pageSize"
+    [totalRecords]="total"
+    class="p-datatable-sm"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="studentName" class="w-40">
+          Student 
+          <p-sortIcon field="studentName"></p-sortIcon>
+        </th>
+
+        <th class="w-24">Course ID</th>
+
+        <th class="w-56">Comment</th>
+
+        <th pSortableColumn="rating" class="w-24">
+          Rating 
+          <p-sortIcon field="rating"></p-sortIcon>
+        </th>
+
+        <th class="w-32 text-center">Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-f>
+      <tr>
+        <td>{{ f.studentName }}</td>
+        <td>{{ f.courseId }}</td>
+        <td>{{ f.comment }}</td>
+        <td>{{ f.rating }}</td>
+
+        <td class="text-center">
+          <button class="btn btn-sm bg-secondary text-white"(click)="openEdit(f)">
+            <i class="fas fa-pencil-alt"></i> Edit
+          </button>
+
+          <button class="btn btn-sm bg-danger text-white mx-2"(click)="remove(f.id)">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+</div>
+
+<p-dialog 
+  [(visible)]="showForm"
+  [modal]="true"
+  [dismissableMask]="true"
+  [closable]="true"
+  [style]="{width:'30rem'}"
+>
+  <app-feedback-form 
+    [model]="editingFeedback" 
+    (saved)="onSaved()" 
+    (cancel)="onCancel()"
+  ></app-feedback-form>
+</p-dialog>
+
+<p-toast></p-toast>

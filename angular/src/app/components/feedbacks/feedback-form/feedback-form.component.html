@@ -1,0 +1,88 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form-horizontal p-3">
+
+  <!-- Student Name -->
+  <div class="form-group row required mb-3">
+    <label class="col-md-3 col-form-label">Student Name</label>
+    <div class="col-md-9">
+      <input
+        type="text"
+        class="form-control"
+        formControlName="studentName"
+        placeholder="Enter student name"
+      />
+    </div>
+  </div>
+
+  <!-- Course ID -->
+  <div class="form-group row required mb-3">
+    <label class="col-md-3 col-form-label">Course ID</label>
+    <div class="col-md-9">
+      <input
+        type="number"
+        class="form-control"
+        formControlName="courseId"
+        placeholder="Enter course ID"
+      />
+    </div>
+  </div>
+
+  <!-- Comment -->
+  <div class="form-group row mb-3">
+    <label class="col-md-3 col-form-label">Comment</label>
+    <div class="col-md-9">
+      <textarea
+        class="form-control"
+        formControlName="comment"
+        rows="4"
+        placeholder="Enter comment"
+      ></textarea>
+    </div>
+  </div>
+
+  <!-- Rating -->
+  <div class="form-group row mb-3">
+    <label class="col-md-3 col-form-label">Rating</label>
+    <div class="col-md-9">
+      <input
+        type="number"
+        class="form-control"
+        formControlName="rating"
+        min="1"
+        max="5"
+        placeholder="1-5"
+      />
+    </div>
+  </div>
+
+  <!-- File Upload -->
+  <div class="form-group row mb-4">
+    <label class="col-md-3 col-form-label">Attachment</label>
+    <div class="col-md-9">
+      <input
+        type="file"
+        class="form-control"
+        (change)="onFileChange($event)"
+      />
+    </div>
+  </div>
+
+  <!-- Footer Buttons -->
+  <div class="d-flex justify-content-end gap-2 mt-4">
+    <button
+      type="button"
+      pButton
+      class="p-button-outlined"
+      label="Cancel"
+      (click)="close()"
+    ></button>
+
+    <button
+      type="submit"
+      pButton
+      class="p-button-primary"
+      label="Save"
+      [disabled]="form.invalid"
+    ></button>
+  </div>
+
+</form>

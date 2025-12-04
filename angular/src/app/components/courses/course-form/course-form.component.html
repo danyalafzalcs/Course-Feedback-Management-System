@@ -1,0 +1,73 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form-horizontal p-3">
+
+  <!-- Course Name -->
+  <div class="form-group row required mb-3">
+    <label class="col-md-3 col-form-label">
+      Course Name
+    </label>
+    <div class="col-md-9">
+      <input
+        type="text"
+        class="form-control"
+        formControlName="courseName"
+        placeholder="Enter course name"
+      />
+    </div>
+  </div>
+
+  <!-- Instructor Name -->
+  <div class="form-group row required mb-3">
+    <label class="col-md-3 col-form-label">
+      Instructor
+    </label>
+
+    <div class="col-md-9">
+      <input
+        type="text"
+        class="form-control"
+        formControlName="instructorName"
+        placeholder="Enter instructor name"
+      />
+    </div>
+  </div>
+
+  <!-- Active Checkbox -->
+  <div class="form-group row mb-4">
+    <label class="col-md-3 col-form-label">
+      Active
+    </label>
+
+    <div class="col-md-9 d-flex align-items-center">
+      <input 
+        type="checkbox" 
+        class="custom-control-input" 
+        id="activeCheck"
+        formControlName="isActive"
+      />
+
+      <label class="custom-control-label ms-2" for="activeCheck">
+        Is Active?
+      </label>
+    </div>
+  </div>
+
+  <!-- Footer Buttons -->
+  <div class="d-flex justify-content-end gap-2 mt-4">
+    <button
+      type="button"
+      pButton
+      class="p-button-outlined"
+      label="Cancel"
+      (click)="close()"
+    ></button>
+
+    <button
+      type="submit"
+      pButton
+      class="p-button-primary"
+      label="Save"
+      [disabled]="form.invalid"
+    ></button>
+  </div>
+
+</form>
